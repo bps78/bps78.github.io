@@ -137,3 +137,12 @@ html[data-theme="dark"]{--paper:#111a1a;--paper-2:#192525;--ink:#f4f5ec;--ink-so
 @media(max-width:1180px){.proof-item{gap:12px}.proof-context{font-size:8.5px}.proof-description{font-size:10.5px}}
 @media(max-width:900px){.proof-inner{min-height:0}.proof-item{align-items:flex-start}.proof-copy{gap:6px}.proof-context{font-size:8.5px}.proof-description{font-size:11px}}
 @media(max-width:650px){.proof-item{align-items:center;gap:24px}.proof-item strong{min-width:82px}.proof-copy{gap:6px}.proof-context{font-size:9px}.proof-description{font-size:11px}.bio-label{margin-bottom:19px}}
+
+/* Portfolio V4 — authentic project figure thumbnails */
+.real-project-media{width:100%;height:100%;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;background:#e9eeeb}
+.real-project-media img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;transition:transform .45s ease}
+.project-card:hover .real-project-media img{transform:scale(1.02)}
+
+.dialog-art .real-project-media{background:#eef1ef}
+.dialog-art .real-project-media img{object-fit:contain}
+@media(max-width:650px){}

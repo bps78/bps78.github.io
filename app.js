@@ -67,13 +67,30 @@
   const year = $('#year');
   if (year) year.textContent = new Date().getFullYear();
 
+  /* Project-specific figures from reports/repositories where available. */
+  const projectMedia = (project, eager = false) => {
+    if (!project.thumbnail) return visuals[project.visual] || '';
+    return `<div class="real-project-media">
+      <img src="${escapeHTML(project.thumbnail)}" alt="${escapeHTML(project.thumbnailAlt || project.title)}" ${eager ? '' : 'loading="lazy"'} decoding="async">
+      
+    </div>`;
+  };
+  const setMediaFallbacks = (scope) => {
+    $$('.real-project-media img', scope).forEach(img => {
+      img.addEventListener('error', () => {
+        const project = projects.find(item => item.thumbnail === img.getAttribute('src'));
+        if (project && img.parentElement) img.parentElement.outerHTML = visuals[project.visual] || '';
+      }, {once:true});
+    });
+  };
+
   /* Projects: copy and layout are separate, so editing is quick. */
   const grid = $('#projectGrid');
   if (grid) {
     grid.innerHTML = projects.map(project => `
       <article class="project-card" data-category="${escapeHTML(project.category)}" data-project="${escapeHTML(project.id)}">
         <button class="project-art-button" type="button" data-open="${escapeHTML(project.id)}" aria-label="Explore ${escapeHTML(project.title)}">
-          ${visuals[project.visual] || ''}
+          ${projectMedia(project)}
         </button>
         <div class="project-copy">
           <div class="project-meta"><span>${escapeHTML(project.number)} / ${escapeHTML(project.categoryLabel)}</span><span>${escapeHTML(project.year)}</span></div>
@@ -83,6 +100,8 @@
           <div class="project-card-footer"><span class="project-metric">${escapeHTML(project.metric)}</span><button type="button" class="card-open" data-open="${escapeHTML(project.id)}">View details ↗</button></div>
         </div>
       </article>`).join('');
+
+    setMediaFallbacks(grid);
 
     /* Functional project filters. */
     const filterButtons = $$('#projectFilters .filter-button');
@@ -113,7 +132,7 @@
       previousFocus = document.activeElement;
       const links = project.links.map(link => `<a href="${escapeHTML(link.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(link.label)} ↗</a>`).join('');
       content.innerHTML = `
-        <div class="dialog-art">${visuals[project.visual] || ''}</div>
+        <div class="dialog-art">${projectMedia(project, true)}</div>
         <div class="dialog-body">
           <div class="dialog-kicker">${escapeHTML(project.number)} / ${escapeHTML(project.categoryLabel)} · ${escapeHTML(project.year)}</div>
           <h2 id="dialogTitle">${escapeHTML(project.title)}</h2>
@@ -126,6 +145,7 @@
           <div class="dialog-stack">${project.stack.map(s => `<span>${escapeHTML(s)}</span>`).join('')}</div>
           <div class="dialog-actions">${links}</div>
         </div>`;
+      setMediaFallbacks(content);
       dialog.showModal();
       document.body.style.overflow = 'hidden';
       $('#dialogClose')?.focus();
