@@ -43,7 +43,7 @@ window.PORTFOLIO = {
       id: "madness", number: "04", category: "sports", categoryLabel: "SPORTS / PREDICTION", year: "MAR 2026", featured: true,
       title: "March Madness Predictor", subtitle: "NCAA Tournament predictions",
       summary: "XGBoost matchup modeling; first place in a 20-entry bracket group.",
-      metric: "1ST / 20 BRACKETS", visual: "march", thumbnail: "https://raw.githubusercontent.com/bps78/MarchMadness_2026/main/prediction_distribution.png", thumbnailAlt: "Prediction distribution visualization from the March Madness GitHub repository", thumbnailTag: "GITHUB FIGURE", stack: ["Python", "XGBoost", "Random forests", "Calibration"],
+      metric: "1ST / 20 BRACKETS", visual: "march", thumbnail: "assets/projects/march-madness-bracket.webp", thumbnailAlt: "Prediction distribution visualization from the March Madness GitHub repository", thumbnailTag: "GITHUB FIGURE", stack: ["Python", "XGBoost", "Random forests", "Calibration"],
       question: "Can a model consistently spot favorable matchups and tournament contenders in a chaotic bracket?",
       approach: "I assembled college basketball team statistics, trained XGBoost and random forest models, and calibrated game probabilities to generate a 2026 tournament bracket and competition submission.",
       outcome: "My model-generated bracket placed 1st of 20 in the UW Sports Analytics Club bracket group and 2nd of 23 by Brier score in its modeling competition. It correctly predicted Michigan as champion and three Final Four teams.",
